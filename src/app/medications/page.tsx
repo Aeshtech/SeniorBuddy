@@ -198,7 +198,7 @@ export default function MedicationsPage() {
                     <button
                       type="button"
                       onClick={() => handleToggleTaken(med.id)}
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl font-black transition-all cursor-pointer shrink-0 ${
+                      className={`w-12 h-12 rounded-full flex items-center justify-center text-2xl font-black transition-all cursor-pointer shrink-0 ${
                         med.takenToday
                           ? 'bg-emerald-600 text-white shadow-md'
                           : 'border-3 border-stone-400 bg-white hover:border-emerald-600 text-transparent'

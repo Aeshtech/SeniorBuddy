@@ -307,7 +307,7 @@ export default function Home() {
                         <button
                           type="button"
                           onClick={() => handleToggleMed(med.id)}
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center text-xl font-bold transition-all cursor-pointer ${
+                          className={`w-9 h-9 rounded-full compact-btn flex items-center justify-center text-xl font-bold transition-all cursor-pointer ${
                             med.takenToday
                               ? 'bg-emerald-600 text-white shadow-xs'
                               : 'border-2 border-stone-400 bg-white hover:border-emerald-500 text-transparent'
@@ -406,7 +406,7 @@ export default function Home() {
                           <button
                             type="button"
                             onClick={() => handleToggleReminder(rem.id, rem.completed)}
-                            className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm cursor-pointer ${
+                            className={`w-7 h-7 rounded-lg compact-btn flex items-center justify-center font-bold text-sm cursor-pointer ${
                               rem.completed
                                 ? 'bg-amber-600 text-white'
                                 : 'border-2 border-stone-400 bg-white hover:border-amber-500 text-transparent'

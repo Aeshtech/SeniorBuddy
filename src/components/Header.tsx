@@ -8,9 +8,9 @@ export default function Header() {
   const pathname = usePathname();
   const [showSosModal, setShowSosModal] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeFontSize, setActiveFontSize] = useState<'normal' | 'large' | 'huge'>('large');
+  const [activeFontSize, setActiveFontSize] = useState<'small' | 'normal' | 'large'>('small');
 
-  const setFontSize = (size: 'normal' | 'large' | 'huge', px: string) => {
+  const setFontSize = (size: 'small' | 'normal' | 'large', px: string) => {
     setActiveFontSize(size);
     if (typeof document !== 'undefined') {
       document.documentElement.style.fontSize = px;
@@ -30,8 +30,8 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-amber-200/80 shadow-xs">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-20 gap-2">
+        <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-20 gap-2 overflow-x-auto">
             {/* Brand Logo - shrink-0 to prevent squishing */}
             <Link
               href="/"
@@ -58,11 +58,10 @@ export default function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-1.5 px-2.5 py-1.5 2xl:px-3 2xl:py-2 rounded-xl text-sm 2xl:text-[15px] font-bold whitespace-nowrap shrink-0 transition-colors no-underline ${
-                      isActive
+                    className={`flex items-center gap-1.5 px-2.5 py-1.5 2xl:px-3 2xl:py-2 rounded-xl text-sm 2xl:text-[15px] font-bold whitespace-nowrap shrink-0 transition-colors no-underline ${isActive
                         ? 'bg-amber-100 text-amber-900 shadow-xs'
                         : 'text-stone-700 hover:bg-stone-100 hover:text-stone-950'
-                    }`}
+                      }`}
                   >
                     <span className="text-lg 2xl:text-xl shrink-0">{item.icon}</span>
                     <span className="whitespace-nowrap">{item.label}</span>
@@ -82,36 +81,33 @@ export default function Header() {
               >
                 <button
                   type="button"
-                  onClick={() => setFontSize('normal', '17px')}
-                  className={`compact-btn px-2 py-0.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                    activeFontSize === 'normal'
+                  onClick={() => setFontSize('small', '16px')}
+                  className={`compact-btn px-2 py-0.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeFontSize === 'small'
                       ? 'bg-white text-amber-950 shadow-2xs'
                       : 'text-stone-600 hover:text-stone-900'
-                  }`}
+                    }`}
                   aria-label="Normal font size"
                 >
                   A
                 </button>
                 <button
                   type="button"
-                  onClick={() => setFontSize('large', '21px')}
-                  className={`compact-btn px-2 py-0.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                    activeFontSize === 'large'
+                  onClick={() => setFontSize('normal', '18px')}
+                  className={`compact-btn px-2 py-0.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeFontSize === 'normal'
                       ? 'bg-white text-amber-950 shadow-2xs'
                       : 'text-stone-600 hover:text-stone-900'
-                  }`}
+                    }`}
                   aria-label="Large font size"
                 >
                   A+
                 </button>
                 <button
                   type="button"
-                  onClick={() => setFontSize('huge', '25px')}
-                  className={`compact-btn px-2 py-0.5 text-sm font-black rounded-lg transition-all cursor-pointer ${
-                    activeFontSize === 'huge'
+                  onClick={() => setFontSize('large', '20px')}
+                  className={`compact-btn px-2 py-0.5 text-sm font-black rounded-lg transition-all cursor-pointer ${activeFontSize === 'large'
                       ? 'bg-white text-amber-950 shadow-2xs'
                       : 'text-stone-600 hover:text-stone-900'
-                  }`}
+                    }`}
                   aria-label="Extra large font size"
                 >
                   A++
@@ -154,36 +150,33 @@ export default function Header() {
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
-                  onClick={() => setFontSize('normal', '17px')}
-                  className={`compact-btn py-2 px-2 rounded-xl font-bold text-xs border text-center transition-all cursor-pointer ${
-                    activeFontSize === 'normal'
+                  onClick={() => setFontSize('small', '12px')}
+                  className={`compact-btn py-2 px-2 rounded-xl font-bold text-xs border text-center transition-all cursor-pointer ${activeFontSize === 'small'
                       ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
                       : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-amber-50'
-                  }`}
+                    }`}
                   aria-label="Standard font size"
                 >
                   A Standard
                 </button>
                 <button
                   type="button"
-                  onClick={() => setFontSize('large', '21px')}
-                  className={`compact-btn py-2 px-2 rounded-xl font-bold text-sm border text-center transition-all cursor-pointer ${
-                    activeFontSize === 'large'
+                  onClick={() => setFontSize('normal', '16px')}
+                  className={`compact-btn py-2 px-2 rounded-xl font-bold text-sm border text-center transition-all cursor-pointer ${activeFontSize === 'normal'
                       ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
                       : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-amber-50'
-                  }`}
+                    }`}
                   aria-label="Large font size"
                 >
                   A+ Large
                 </button>
                 <button
                   type="button"
-                  onClick={() => setFontSize('huge', '25px')}
-                  className={`compact-btn py-2 px-2 rounded-xl font-black text-base border text-center transition-all cursor-pointer ${
-                    activeFontSize === 'huge'
+                  onClick={() => setFontSize('large', '18px')}
+                  className={`compact-btn py-2 px-2 rounded-xl font-black text-base border text-center transition-all cursor-pointer ${activeFontSize === 'large'
                       ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
                       : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-amber-50'
-                  }`}
+                    }`}
                   aria-label="Extra large font size"
                 >
                   A++ Huge
@@ -199,11 +192,10 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-base sm:text-lg font-bold transition-all no-underline ${
-                    isActive
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-base sm:text-lg font-bold transition-all no-underline ${isActive
                       ? 'bg-amber-200 text-amber-950 shadow-xs'
                       : 'bg-white text-stone-800 hover:bg-amber-100 border border-amber-100'
-                  }`}
+                    }`}
                 >
                   <span className="text-2xl">{item.icon}</span>
                   <span>{item.label}</span>
