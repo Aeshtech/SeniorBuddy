@@ -30,6 +30,7 @@ export default function SpeechSpeaker({ text, label = 'Read aloud', size = 'md' 
     window.speechSynthesis.cancel(); // Stop any pending speech
     const cleanText = text.replace(/[*#_`]/g, ''); // strip markdown chars
     const utterance = new SpeechSynthesisUtterance(cleanText);
+    utterance.lang = 'en-IN';
     utterance.rate = 0.9; // Slightly slower, clearer speech for seniors
     utterance.pitch = 1.0;
 

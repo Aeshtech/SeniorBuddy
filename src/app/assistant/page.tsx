@@ -185,7 +185,7 @@ export default function AssistantPage() {
       const recognition = new SpeechRecognition();
       recognition.continuous = false;
       recognition.interimResults = false;
-      recognition.lang = 'en-US';
+      recognition.lang = 'en-IN';
 
       recognition.onstart = () => setIsListening(true);
       recognition.onend = () => setIsListening(false);
