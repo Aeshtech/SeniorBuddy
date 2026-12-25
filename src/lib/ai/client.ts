@@ -13,7 +13,7 @@ const baseURL =
 export const AI_MODEL =
   process.env.OPENROUTER_MODEL ||
   process.env.OPENAI_MODEL ||
-  'google/gemini-2.5-flash';
+  'google/gemini-3.5-flash-lite';
 
 export const aiClient = new OpenAI({
   apiKey,

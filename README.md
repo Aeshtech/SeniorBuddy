@@ -46,7 +46,7 @@ Powered by **Gemini-3.5-flash-lite via OpenRouter API** with vision OCR, speech 
 
 - **Framework**: [Next.js 16 (App Router)](https://nextjs.org/) + React 19 + TypeScript
 - **Styling**: Tailwind CSS v4 with custom senior accessibility tokens (large fonts, 48px+ touch targets, warm color contrast)
-- **AI Model**: `google/gemini-2.5-flash` via [OpenRouter](https://openrouter.ai/)
+- **AI Model**: `google/Gemini-3.5-flash-lite` via [OpenRouter](https://openrouter.ai/)
 - **Audio & Accessibility**: Web Speech API (SpeechSynthesis & SpeechRecognition)
 - **Database**: In-memory Map-based store (Vercel serverless compatible, zero native C++ binaries)
 - **Security**: Centralized sanitization middleware, rate limiting, scam detection heuristics
@@ -67,7 +67,7 @@ Create a `.env.local` file in the root directory:
 ```env
 OPENROUTER_API_KEY=your_openrouter_api_key_here
 OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-OPENROUTER_MODEL=google/gemini-2.5-flash
+OPENROUTER_MODEL=google/gemini-3.5-flash-lite
 NEXT_PUBLIC_APP_NAME=SeniorBuddy
 ```
 
@@ -181,7 +181,7 @@ Total: 69/69 (100%) 🏆
 3. In the Vercel project settings, add the Environment Variables:
    - `OPENROUTER_API_KEY`
    - `OPENROUTER_BASE_URL` (set to `https://openrouter.ai/api/v1`)
-   - `OPENROUTER_MODEL` (set to `google/gemini-2.5-flash`)
+   - `OPENROUTER_MODEL` (set to `google/gemini-3.5-flash-lite`)
 4. Trigger a deployment. Build will succeed with zero native dependency errors!
 
 ---
