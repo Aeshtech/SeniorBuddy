@@ -2,7 +2,7 @@
 
 A GenAI-powered daily companion designed for senior citizens and grandparents to stay independent, organized, healthy, and safe in an increasingly digital world. Built for the **Hack2Skill Google Hackathon**.
 
-Powered by **Google Gemini 2.5 Flash via OpenRouter API** with vision OCR, speech synthesis, and intelligent tool calling.
+Powered by **Gemini-3.5-flash-lite via OpenRouter API** with vision OCR, speech synthesis, and intelligent tool calling.
 
 ---
 
